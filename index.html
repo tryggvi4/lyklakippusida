@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lyklakippusmiðjan</title>
-<meta name="claude:search" content="A kid-friendly 3D keychain designer: type a name, pick letters, shape and colours, and see the keychain in 3D. A print animation shows a 3D printer building it layer by layer, and the model downloads as an STL file for printing. Works in English and Icelandic. Like a simple online configurator for teaching 3D printing.">
+<meta name="claude:search" content="A kid-friendly 3D keychain designer: type a name, pick letters and shape, and see the keychain in 3D. A print animation shows a 3D printer building it layer by layer, and the model downloads as an STL file for printing. Works in English and Icelandic. Like a simple online configurator for teaching 3D printing.">
 <style>
   @font-face { font-family: "KFredoka"; src: url("https://cdn.jsdelivr.net/npm/@fontsource/fredoka@5.2.8/files/fredoka-latin-700-normal.woff") format("woff"); font-display: swap; }
   @font-face { font-family: "KFredokaR"; src: url("https://cdn.jsdelivr.net/npm/@fontsource/fredoka@5.2.8/files/fredoka-latin-400-normal.woff") format("woff"); font-display: swap; }
@@ -89,10 +89,6 @@
   .chip:hover { border-color: #d9cbb4; }
   .chip[aria-pressed="true"] { border-color: var(--accent); background: var(--soft); }
   .chip svg { display: block; }
-  .swatches { display: flex; flex-wrap: wrap; gap: 6px; }
-  .sw { width: 30px; height: 30px; border-radius: 50%; border: 2px solid rgba(0,0,0,.12); cursor: pointer; padding: 0; position: relative; }
-  .sw[aria-pressed="true"] { outline: 3px solid var(--ink); outline-offset: 2px; }
-  .sw-row { display: grid; grid-template-columns: 62px 1fr; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); }
   input[type=range] { width: 100%; accent-color: var(--accent); height: 24px; }
 
   .btn { border: 0; border-radius: 12px; padding: 11px 16px; font-size: 16px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
@@ -203,11 +199,6 @@
         <label class="ctl" for="textSlider"><span data-t="textH"></span><small id="textVal"></small></label>
         <input type="range" id="textSlider" min="0.6" max="2.4" step="0.2" value="0.8">
       </div>
-      <div class="group">
-        <label class="ctl"><span data-t="colours"></span></label>
-        <div class="sw-row"><span data-t="plate"></span><div class="swatches" id="plateSw"></div></div>
-        <div class="sw-row"><span data-t="letters"></span><div class="swatches" id="textSw"></div></div>
-      </div>
       <div class="dl">
         <button class="btn primary" id="dlAll" type="button" disabled>
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v8M4.5 6.5 8 10l3.5-3.5M2.5 13.5h11"/></svg>
@@ -259,14 +250,13 @@ const T = {
     shapes: { rounded: 'Rounded', pill: 'Pill', tag: 'Tag' },
     letterSize: 'Letter size', plateT: 'Plate thickness', textH: 'Letter height',
     tooLong: 'That’s a long keychain! It will print fine, but smaller letters make it handier on a keyring.',
-    colours: 'Colours', plate: 'Plate', letters: 'Letters',
-    download: 'Download 3MF (two colours)', dlStl: 'STL file (one colour)', dlHelp: 'The 3MF file has the plate and letters as two parts in your colours. In the slicer, give each part its own filament.', dlNA: 'Downloading isn’t available in this view. Open the page in a web browser to save the file.', dlPlate: 'Plate only', dlText: 'Letters only',
+    download: 'Download 3MF (two colours)', dlStl: 'STL file (one colour)', dlHelp: 'The 3MF file has the plate and letters as two parts, blue and red. In the slicer, give each part its own filament.', dlNA: 'Downloading isn’t available in this view. Open the page in a web browser to save the file.', dlPlate: 'Plate only', dlText: 'Letters only',
     swap: (n, mm) => `Two colours: pause the printer after layer ${n} (${mm} mm), swap the plastic, and keep printing.`,
     learnTitle: 'How does 3D printing work?',
     c1h: 'Design', c1p: 'Every print starts as a 3D model on a computer, and you just made one! The plate and letters are flat shapes pulled up into 3D.',
     c2h: 'Slice', c2p: 'A program called a slicer cuts the model into thin layers, like slicing bread. Here each layer is 0.2 mm, about as thick as two sheets of paper.',
     c3h: 'Print', c3p: 'The printer melts plastic at about 200 °C and squeezes it through a tiny nozzle, drawing one layer at a time. Each layer sticks to the one below. Never touch the nozzle!',
-    c4h: 'Two colours', c4p: 'Want the letters in a different colour? Pause the printer at the right layer, change the plastic, and carry on. Pick two colours above to see when.',
+    c4h: 'Two colours', c4p: 'Want the letters in a different colour? Pause the printer at the right layer, change the plastic, and carry on.',
     tipsH: 'Print settings that work well:',
     tipsP: 'PLA · 0.2 mm layers · 15% infill · no supports · lay it flat on the bed.',
     footer: 'Times and plastic weights are rough estimates. Your slicer will give the exact numbers.',
@@ -286,14 +276,13 @@ const T = {
     shapes: { rounded: 'Rúnnuð', pill: 'Hylki', tag: 'Merkimiði' },
     letterSize: 'Stærð stafa', plateT: 'Þykkt plötu', textH: 'Hæð stafa',
     tooLong: 'Þetta er löng lyklakippa! Hún prentast samt vel, en minni stafir gera hana þægilegri á lyklakippuhring.',
-    colours: 'Litir', plate: 'Plata', letters: 'Stafir',
-    download: 'Sækja 3MF (tveir litir)', dlStl: 'STL-skrá (einn litur)', dlHelp: '3MF-skráin geymir plötuna og stafina sem tvo hluta í þínum litum. Í sneiðaranum velur þú plastþráð fyrir hvorn hluta.', dlNA: 'Ekki er hægt að sækja skrár hér. Opnaðu síðuna í vafra til að vista skrána.', dlPlate: 'Bara plata', dlText: 'Bara stafir',
+    download: 'Sækja 3MF (tveir litir)', dlStl: 'STL-skrá (einn litur)', dlHelp: '3MF-skráin geymir plötuna og stafina sem tvo hluta, bláan og rauðan. Í sneiðaranum velur þú plastþráð fyrir hvorn hluta.', dlNA: 'Ekki er hægt að sækja skrár hér. Opnaðu síðuna í vafra til að vista skrána.', dlPlate: 'Bara plata', dlText: 'Bara stafir',
     swap: (n, mm) => `Tveir litir: gerðu hlé á prentaranum eftir lag ${n} (${mm} mm), skiptu um plast og haltu áfram að prenta.`,
     learnTitle: 'Hvernig virkar þrívíddarprentun?',
     c1h: 'Hönnun', c1p: 'Öll prentun byrjar sem þrívíddarlíkan í tölvu og þú varst að búa til eitt! Platan og stafirnir eru flöt form sem eru dregin upp í þrívídd.',
     c2h: 'Sneiðing', c2p: 'Forrit sem kallast sneiðari (slicer) sker líkanið í örþunn lög, eins og brauð í sneiðar. Hér er hvert lag 0,2 mm, álíka þykkt og tvö pappírsblöð.',
     c3h: 'Prentun', c3p: 'Prentarinn bræðir plast við um 200 °C og þrýstir því út um örlítinn stút, eitt lag í einu. Hvert lag festist við lagið fyrir neðan. Aldrei snerta stútinn!',
-    c4h: 'Tveir litir', c4p: 'Viltu stafina í öðrum lit? Gerðu hlé á prentaranum í réttu lagi, skiptu um plast og haltu áfram. Veldu tvo liti hér að ofan til að sjá hvenær.',
+    c4h: 'Tveir litir', c4p: 'Viltu stafina í öðrum lit? Gerðu hlé á prentaranum í réttu lagi, skiptu um plast og haltu áfram.',
     tipsH: 'Stillingar sem virka vel:',
     tipsP: 'PLA · 0,2 mm lög · 15% fylling · engar undirstöður · leggðu hana flata á prentflötinn.',
     footer: 'Tími og plastmagn eru gróf áætlun. Sneiðarinn gefur nákvæmar tölur.',
@@ -313,14 +302,13 @@ const FONTS = [
   { id: 'baloo', label: 'Baloo', css: 'KBaloo', url: FS + '@fontsource/baloo-2@5.2.5/files/baloo-2-latin-800-normal.woff' },
   { id: 'bungee', label: 'BUNGEE', css: 'KBungee', url: FS + '@fontsource/bungee@5.2.5/files/bungee-latin-400-normal.woff' },
 ];
-const COLOURS = ['#ff6b35', '#e63946', '#ff8fab', '#f2b705', '#2a9d8f', '#3a86ff', '#7b5cff', '#1f1b2d', '#f4f1ea', '#9aa0a6'];
 const SHAPE_ICONS = {
   rounded: '<svg width="26" height="14" viewBox="0 0 26 14"><rect x="1" y="1" width="24" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="5.5" cy="7" r="1.6" fill="currentColor"/></svg>',
   pill: '<svg width="26" height="14" viewBox="0 0 26 14"><rect x="1" y="1" width="24" height="12" rx="6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="7" cy="7" r="1.6" fill="currentColor"/></svg>',
   tag: '<svg width="26" height="14" viewBox="0 0 26 14"><path d="M5 1h17a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H5L1 9.5v-5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="6" cy="7" r="1.6" fill="currentColor"/></svg>',
 };
 
-const state = { name: 'Sóley', font: 'fredoka', shape: 'rounded', size: 11, plateT: 2, textH: 0.8, plateColour: '#ff6b35', textColour: '#f4f1ea' };
+const state = { name: 'Sóley', font: 'fredoka', shape: 'rounded', size: 11, plateT: 2, textH: 0.8, plateColour: '#3a86ff', textColour: '#e63946' };
 const LAYER = 0.2;
 const HOLE_R = 2.6;
 
@@ -755,23 +743,6 @@ function renderChips() {
   chipGroup(document.getElementById('fontChips'), FONTS, 'font', (b, f) => { b.textContent = f.label; b.style.fontFamily = `"${f.css}", sans-serif`; });
   chipGroup(document.getElementById('shapeChips'), ['rounded', 'pill', 'tag'].map(id => ({ id })), 'shape', (b, s) => { b.innerHTML = SHAPE_ICONS[s.id] + `<span>${t('shapes')[s.id]}</span>`; });
 }
-
-function swatches(el, key, mat) {
-  COLOURS.forEach(c => {
-    const b = document.createElement('button');
-    b.type = 'button'; b.className = 'sw'; b.style.background = c;
-    b.setAttribute('aria-label', c);
-    b.setAttribute('aria-pressed', state[key] === c);
-    b.addEventListener('click', () => {
-      state[key] = c; mat.color.set(c);
-      el.querySelectorAll('.sw').forEach(s => s.setAttribute('aria-pressed', s === b));
-      updateStats();
-    });
-    el.appendChild(b);
-  });
-}
-swatches(document.getElementById('plateSw'), 'plateColour', plateMat);
-swatches(document.getElementById('textSw'), 'textColour', textMat);
 
 function bindRange(id, key, labelId, dec) {
   const el = document.getElementById(id);
